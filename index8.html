@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Spoon Café - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        <body>
+            {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 2. Branding: Consistent Color Scheme */
+    --color-primary: #8B4513; /* Saddle Brown */
+    --color-secondary: #A0522D; /* Sienna */
+    --color-background: #F5F5DC; /* Beige/Creamy White */
+    --color-text-dark: #333333;
+    --color-white: #ffffff;
+    
+    /* 2. Branding: Typography Variables */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    /* 5. CSS: Background Color */
+    background-color: var(--color-background); 
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* 5. CSS: Padding */
+    padding: 0 20px;
+}
+
+/* Typography Styles */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: 0.5em;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-top: 1.5em;
+}
+
+p {
+    /* 5. CSS: Readable spacing */
+    margin-bottom: 1em; 
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--color-white);
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header .container {
+    /* 5. CSS: Flexbox for layout */
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+nav ul {
+    /* 5. CSS: Styled Navigation Menu */
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    padding: 10px 15px;
+    /* 5. CSS: Transitions for hover effects */
+    transition: color 0.3s ease; 
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--color-secondary);
+}
+
+.menu-toggle {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    /* 5. CSS: Hover effects and transitions */
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+    border: none;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.primary-btn:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.secondary-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+/* --- Hero Banner --- */
+.hero-banner {
+    background: url('placeholder_cafe_bg.jpg') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--color-white);
+    position: relative;
+    /* 5. CSS: Overlay for readability */
+    overflow: hidden; 
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); 
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* --- Menu Preview Section (Cards/Grid) --- */
+.menu-preview-section {
+    text-align: center;
+    padding: 60px 0;
+}
+
+.section-description {
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.menu-grid {
+    /* 5. CSS: Grid layout */
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.menu-card {
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    /* 5. CSS: Transitions for hover effects */
+    transition: transform 0.3s ease; 
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.menu-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    /* 5. CSS: Border Radius (top) */
+    border-top-left-radius: 8px; 
+    border-top-right-radius: 8px;
+}
+
+.menu-card h3 {
+    margin: 15px 0 5px;
+    font-size: 1.5em;
+}
+
+.menu-card p {
+    padding: 0 15px 20px;
+    margin: 0;
+}
+
+/* --- Order CTA Section (Background) --- */
+.order-cta {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 50px 0;
+    text-align: center;
+}
+
+.order-cta h2 {
+    color: var(--color-white);
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+#quick-order-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+#quick-order-form label {
+    font-weight: bold;
+}
+
+#quick-order-form select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--color-secondary);
+    min-width: 200px;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--color-text-dark);
+    color: var(--color-white);
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer-links a {
+    color: var(--color-background);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-secondary);
+}
+
+/* --- 5. CSS: Responsive Layout (Media Query) --- */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr; /* Stack cards vertically on small screens */
+    }
+
+    /* Mobile Navigation */
+    nav {
+        display: none;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav ul li a {
+        display: block;
+        border-bottom: 1px solid #eee;
+    }
+
+    header .container {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+    
+    #quick-order-form {
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">The Golden Spoon Café</div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="hero-content">
+                <h1>Taste the Golden Moment</h1>
+                <p>Freshly baked goods, gourmet coffee, and a cozy atmosphere. Your daily escape awaits.</p>
+                <a href="#order-section" class="btn primary-btn">Order Online Now</a>
+            </div>
+        </section>
+
+        <section class="menu-preview-section container">
+            <h2>What's On Our Menu?</h2>
+            <p class="section-description">From artisan croissants to signature salads, there's something to savor.</p>
+            
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="placeholder_coffee.jpg" alt="Gourmet Coffee" class="menu-image">
+                    <h3>Gourmet Coffee</h3>
+                    <p>Espresso, Cappuccino, Lattes, and our famous Cold Brew.</p>
+                </article>
+
+                <article class="menu-card">
+                    <img src="placeholder_pastry.jpg" alt="Artisan Pastries" class="menu-image">
+                    <h3>Artisan Pastries</h3>
+                    <p>Croissants, Muffins, Scones, baked fresh every morning.</p>
+                </article>
+
+                <article class="menu-card">
+                    <img src="placeholder_sandwich.jpg" alt="Signature Lunch" class="menu-image">
+                    <h3>Signature Sandwiches</h3>
+                    <p>Locally sourced ingredients, healthy and satisfying options.</p>
+                </article>
+            </div>
+            <a href="menu.html" class="btn secondary-btn">View Full Menu</a>
+        </section>
+
+        <section id="order-section" class="order-cta">
+            <div class="container">
+                <h2>Ready to Order?</h2>
+                <form id="quick-order-form">
+                    <label for="order-item">Quick Order Item:</label>
+                    <select id="order-item" name="order-item">
+                        <option value="">Select an Item</option>
+                        <option value="latte">Golden Latte</option>
+                        <option value="croissant">Butter Croissant</option>
+                        <option value="sandwich">Chicken Pesto Sandwich</option>
+                    </select>
+                    <button type="submit" class="btn primary-btn">Place Quick Order</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="contact.html">Find Our Location</a> | 
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Careers</a>
+            </div>
+            <p>&copy; 2025 The Golden Spoon Café. All Rights Reserved </p>
+            <p> Created by MUNANA Precious | Phone: (0788625242)</p>
+            <p>&copy; 10/12/2025 | Email: munanaprecious@gmail.com | <a href="#feedback-section">Give Feedback</a></p>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
